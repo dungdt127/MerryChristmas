@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas — Gửi Bé Nấm 🍄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ánh đèn bokeh ấm áp phía sau -->
+  <div class="bokeh" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Tuyết rơi mịn -->
+  <div class="snowflakes" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <main class="stage">
+    <header class="hero">
+      <p class="eyebrow">🍄 Christmas Eve • 24 . 12 . 2026 🍄</p>
+      <h1 class="title">Merry Christmas</h1>
+    </header>
+
+    <!-- =========================================================
+         BƯỚC 1: PHONG BÌ THƯ TÌNH 3D
+         ========================================================= -->
+    <section id="step-envelope" class="envelope-section">
+      <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Bấm để mở hoặc đóng thiệp Giáng Sinh">
+        <div class="env-back"></div>
+
+        <article class="letter">
+          <div class="letter-border">
+            <span class="letter-tag">🍄 24 . 12 . 2026</span>
+            <h2>Gửi Bé Nấm,</h2>
+            <p>
+              Giáng Sinh năm nay, món quà anh trân trọng nhất chẳng nằm dưới gốc cây
+              thông nào cả — mà chính là có Bé Nấm ở bên cạnh.
+            </p>
+            <p>
+              Chúc Bé Nấm một đêm Noel thật ấm áp, bình an và luôn rạng rỡ nụ cười
+              trên môi. Mong rằng mùa đông này và thật nhiều mùa đông sau nữa,
+              chúng ta vẫn sẽ nắm tay nhau đi tiếp nhé! 🍄
+            </p>
+            <p class="signature">Thương Bé Nấm nhiều,<br /><span>Anh Bé ❤️</span></p>
+          </div>
+        </article>
+
+        <div class="env-pocket">
+          <div class="env-pocket-left"></div>
+          <div class="env-pocket-right"></div>
+          <div class="env-pocket-bottom"></div>
+        </div>
+
+        <div class="env-flap"></div>
+        <div class="wax-seal" aria-hidden="true">🍄</div>
+      </div>
+
+      <p id="tap-hint" class="tap-hint">Chạm vào phong bì để mở thư 💌</p>
+
+      <!-- Nút hiện ra sau khi mở phong bì để đi tiếp sang phần mở quà -->
+      <button id="go-gift-btn" class="go-gift-btn" type="button" hidden>
+        Mở quà của Bé Nấm nè 🎁
+      </button>
+    </section>
+
+    <!-- =========================================================
+         BƯỚC 2: HỘP QUÀ BÍ MẬT + CÂU HỎI VUI + GOLDEN TICKET
+         ========================================================= -->
+    <section id="step-surprise" class="surprise-stage" hidden>
+      <!-- Hộp quà lắc lư -->
+      <div id="gift-stage" class="gift-stage">
+        <div id="magic-gift" class="magic-gift" role="button" tabindex="0" aria-label="Bấm để mở hộp quà">
+          <div class="gift-glow"></div>
+          <div class="magic-lid">
+            <span class="magic-bow"></span>
+          </div>
+          <div class="magic-box"></div>
+        </div>
+        <p class="gift-prompt">Quà Noel của Bé Nấm đây 🎁<br /><span>Chạm vào hộp quà để mở nhé!</span></p>
+      </div>
+
+      <!-- Câu hỏi trêu vui (nút Hông thèm chạy trốn) -->
+      <div id="quiz-stage" class="quiz-card" hidden>
+        <div class="quiz-badge">🍄 Câu hỏi nhỏ trước khi nhận quà</div>
+        <h2>Bé Nấm có thương anh hông?</h2>
+        <p class="quiz-sub">Trả lời thật lòng rồi quà sẽ hiện ra nha 👀</p>
+        <div class="quiz-actions">
+          <button id="yes-btn" class="btn-yes" type="button">Có chớ, thương nhiều! ❤️</button>
+          <button id="no-btn" class="btn-no" type="button">Hông thèm 😜</button>
+        </div>
+      </div>
+
+      <!-- Golden Ticket phần thưởng -->
+      <div id="ticket-stage" class="golden-ticket" hidden>
+        <div class="ticket-shine"></div>
+        <div class="ticket-inner">
+          <span class="ticket-top">🎟️ GOLDEN TICKET • 24/12/2026</span>
+          <h2>Quà Của Bé Nấm Đây 🍄</h2>
+          <p>Biết ngay mà! Chụp màn hình tấm thẻ này gửi cho anh để đổi ngay:</p>
+          <div class="ticket-reward">
+            1 món ăn Bé Nấm thích + 1 ly trà sữa + 1 cái ôm thật chặt ❤️
+          </div>
+          <p class="ticket-note">Có hiệu lực vô thời hạn • Dành riêng cho Bé Nấm</p>
+          <button id="back-letter-btn" class="back-letter-btn" type="button">Xem lại thư 💌</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lớp bắn pháo tim/nấm/sao -->
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+  </main>
+
+  <!-- === NHẠC NỀN GIÁNG SINH (TỰ BẬT KHI MỞ PHONG BÌ) === -->
+  <audio id="bg-music" src="music.mp3" loop preload="metadata"></audio>
+
+  <script>
+    (function () {
+      const stepEnvelope = document.getElementById("step-envelope");
+      const stepSurprise = document.getElementById("step-surprise");
+
+      const envelope = document.getElementById("envelope");
+      const tapHint = document.getElementById("tap-hint");
+      const goGiftBtn = document.getElementById("go-gift-btn");
+
+      const giftStage = document.getElementById("gift-stage");
+      const magicGift = document.getElementById("magic-gift");
+      const quizStage = document.getElementById("quiz-stage");
+      const ticketStage = document.getElementById("ticket-stage");
+      const yesBtn = document.getElementById("yes-btn");
+      const noBtn = document.getElementById("no-btn");
+      const backLetterBtn = document.getElementById("back-letter-btn");
+      const confettiLayer = document.getElementById("confetti-layer");
+
+      const audio = document.getElementById("bg-music");
+
+      let isOpen = false;
+      let isPlaying = false;
+      let hasMp3 = true;
+      let audioCtx = null;
+      let loopTimer = null;
+
+      audio.addEventListener("error", () => {
+        hasMp3 = false;
+      });
+
+      // Giai điệu hộp nhạc "Jingle Bells" (dùng khi chưa có file music.mp3)
+      const melody = [
+        [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
+        [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
+        [659.25, 0.28], [783.99, 0.28], [523.25, 0.42], [587.33, 0.14], [659.25, 0.84],
+        [698.46, 0.28], [698.46, 0.28], [698.46, 0.42], [698.46, 0.14],
+        [698.46, 0.28], [659.25, 0.28], [659.25, 0.28], [659.25, 0.14], [659.25, 0.14],
+        [659.25, 0.28], [587.33, 0.28], [587.33, 0.28], [659.25, 0.28], [587.33, 0.56], [783.99, 0.56]
+      ];
+
+      function playMusicBoxLoop() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        let time = audioCtx.currentTime + 0.05;
+        let totalDuration = 0;
+
+        melody.forEach(([freq, dur]) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, time);
+
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.exponentialRampToValueAtTime(0.11, time + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + dur * 0.95);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(time);
+          osc.stop(time + dur);
+
+          time += dur;
+          totalDuration += dur;
+        });
+
+        loopTimer = setTimeout(() => {
+          if (isPlaying) playMusicBoxLoop();
+        }, totalDuration * 1000 + 350);
+      }
+
+      function startMusicBoxSync() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === "suspended") {
+            const res = audioCtx.resume();
+            if (res && typeof res.then === "function") {
+              res.then(() => {
+                if (!isPlaying) {
+                  isPlaying = true;
+                  playMusicBoxLoop();
+                }
+              });
+              return;
+            }
+          }
+          isPlaying = true;
+          playMusicBoxLoop();
+        } catch (_) {
+          // Bỏ qua nếu trình duyệt không hỗ trợ Web Audio
+        }
+      }
+
+      function startMusic() {
+        if (isPlaying) return;
+
+        if (!hasMp3 || audio.error || audio.networkState === 3) {
+          hasMp3 = false;
+          startMusicBoxSync();
+          return;
+        }
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              isPlaying = true;
+            })
+            .catch((err) => {
+              if (audio.error || audio.networkState === 3 || (err && err.name === "NotSupportedError")) {
+                hasMp3 = false;
+              }
+              startMusicBoxSync();
+            });
+        }
+      }
+
+      // Bắn pháo tim/nấm/sao lấp lánh
+      function burstSparkles() {
+        const icons = ["🍄", "❤️", "✨", "❄️", "🎄", "💖"];
+        for (let i = 0; i < 28; i++) {
+          const el = document.createElement("span");
+          el.className = "sparkle-piece";
+          el.textContent = icons[i % icons.length];
+          el.style.left = (45 + (Math.random() - 0.5) * 30) + "%";
+          el.style.top = (45 + (Math.random() - 0.5) * 20) + "%";
+          el.style.setProperty("--tx", (Math.random() - 0.5) * 320 + "px");
+          el.style.setProperty("--ty", (Math.random() - 0.7) * 320 + "px");
+          el.style.setProperty("--rot", (Math.random() - 0.5) * 360 + "deg");
+          confettiLayer.appendChild(el);
+          setTimeout(() => el.remove(), 1200);
+        }
+      }
+
+      // Bước 1: Mở / gấp phong bì (tự bật nhạc ngay khi mở phong bì)
+      function toggleEnvelope() {
+        isOpen = !isOpen;
+        envelope.classList.toggle("is-open", isOpen);
+        tapHint.textContent = isOpen
+          ? "Chạm lại vào phong bì để gấp thư 💌"
+          : "Chạm vào phong bì để mở thư 💌";
+        goGiftBtn.hidden = !isOpen;
+
+        if (isOpen && !isPlaying) {
+          startMusic();
+        }
+      }
+
+      envelope.addEventListener("click", toggleEnvelope);
+      envelope.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleEnvelope();
+        }
+      });
+
+      // Chuyển từ thư sang hộp quà
+      goGiftBtn.addEventListener("click", () => {
+        stepEnvelope.hidden = true;
+        stepSurprise.hidden = false;
+        giftStage.hidden = false;
+        quizStage.hidden = true;
+        ticketStage.hidden = true;
+        magicGift.classList.remove("is-opening");
+      });
+
+      // Bước 2: Mở hộp quà -> hiện câu hỏi
+      function openMagicGift() {
+        magicGift.classList.add("is-opening");
+        burstSparkles();
+        setTimeout(() => {
+          giftStage.hidden = true;
+          quizStage.hidden = false;
+        }, 420);
+      }
+
+      magicGift.addEventListener("click", openMagicGift);
+      magicGift.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openMagicGift();
+        }
+      });
+
+      // Nút "Hông thèm" chạy trốn trên cả PC và điện thoại
+      function dodgeNoButton() {
+        const maxX = Math.min(130, window.innerWidth * 0.28);
+        const maxY = 70;
+        const x = (Math.random() * 2 - 1) * maxX;
+        const y = (Math.random() * 2 - 1) * maxY;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      }
+
+      noBtn.addEventListener("mouseenter", dodgeNoButton);
+      noBtn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        dodgeNoButton();
+      });
+      noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        dodgeNoButton();
+      });
+
+      // Bước 3: Bấm "Có chớ" -> Hiện Golden Ticket
+      yesBtn.addEventListener("click", () => {
+        burstSparkles();
+        quizStage.hidden = true;
+        ticketStage.hidden = false;
+      });
+
+      // Quay lại xem thư nếu muốn
+      backLetterBtn.addEventListener("click", () => {
+        stepSurprise.hidden = true;
+        stepEnvelope.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
