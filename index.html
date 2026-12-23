@@ -26,7 +26,7 @@
 
   <main class="stage">
     <header class="hero">
-      <p class="eyebrow">🍄 Christmas Eve • 24 . 12 . 2026 🍄</p>
+      <p class="eyebrow">🍄 Merry Christmas • <span id="today-dots">24 . 12 . 2026</span> 🍄</p>
       <h1 class="title">Merry Christmas</h1>
     </header>
 
@@ -39,14 +39,14 @@
 
         <article class="letter">
           <div class="letter-border">
-            <span class="letter-tag">🍄 24 . 12 . 2026</span>
+            <span class="letter-tag">🍄 <span id="letter-date">24 . 12 . 2026</span></span>
             <h2>Gửi Bé Nấm,</h2>
             <p>
               Giáng Sinh năm nay, món quà anh trân trọng nhất chẳng nằm dưới gốc cây
               thông nào cả — mà chính là có Bé Nấm ở bên cạnh.
             </p>
             <p>
-              Chúc Bé Nấm một đêm Noel thật ấm áp, bình an và luôn rạng rỡ nụ cười
+              Chúc Bé Nấm một ngày Giáng Sinh thật ấm áp, bình an và luôn rạng rỡ nụ cười
               trên môi. Mong rằng mùa đông này và thật nhiều mùa đông sau nữa,
               chúng ta vẫn sẽ nắm tay nhau đi tiếp nhé! 🍄
             </p>
@@ -103,7 +103,7 @@
       <div id="ticket-stage" class="golden-ticket" hidden>
         <div class="ticket-shine"></div>
         <div class="ticket-inner">
-          <span class="ticket-top">🎟️ GOLDEN TICKET • 24/12/2026</span>
+          <span class="ticket-top">🎟️ GOLDEN TICKET • <span id="ticket-date">24/12/2026</span></span>
           <h2>Quà Của Bé Nấm Đây 🍄</h2>
           <p>Biết ngay mà! Chụp màn hình tấm thẻ này gửi cho anh để đổi ngay:</p>
           <div class="ticket-reward">
@@ -124,6 +124,15 @@
 
   <script>
     (function () {
+      // Tự động cập nhật ngày hiện tại lên tiêu đề, lá thư và Golden Ticket
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      document.getElementById("today-dots").textContent = `${dd} . ${mm} . ${yyyy}`;
+      document.getElementById("letter-date").textContent = `${dd} . ${mm} . ${yyyy}`;
+      document.getElementById("ticket-date").textContent = `${dd}/${mm}/${yyyy}`;
+
       const stepEnvelope = document.getElementById("step-envelope");
       const stepSurprise = document.getElementById("step-surprise");
 
