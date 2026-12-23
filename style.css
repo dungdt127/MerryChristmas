@@ -234,7 +234,6 @@ body.theme-25 .snowflakes i {
   position: relative;
   width: min(350px, 88vw);
   height: 230px;
-  perspective: 1100px;
   cursor: pointer;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   -webkit-tap-highlight-color: transparent;
@@ -324,12 +323,12 @@ body.theme-25 .snowflakes i {
 }
 
 .envelope-wrapper.is-open .letter {
-  transform: translateY(-165px) translateZ(20px);
+  transform: translateY(-165px);
   height: auto;
-  min-height: 300px;
+  min-height: 290px;
   max-height: 68vh;
   overflow-y: auto;
-  z-index: 6;
+  z-index: 10;
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.52);
 }
 
@@ -339,7 +338,6 @@ body.theme-25 .snowflakes i {
   border-radius: 12px;
   overflow: hidden;
   z-index: 3;
-  transform: translateZ(0);
   pointer-events: none;
 }
 
@@ -376,7 +374,7 @@ body.theme-25 .snowflakes i {
   clip-path: polygon(0 0, 100% 0, 50% 56%);
   border-radius: 12px 12px 0 0;
   transform-origin: top center;
-  transform: rotateX(0deg);
+  transform: perspective(1000px) rotateX(0deg);
   transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.25s;
   z-index: 5;
   pointer-events: none;
@@ -384,7 +382,7 @@ body.theme-25 .snowflakes i {
 }
 
 .envelope-wrapper.is-open .env-flap {
-  transform: rotateX(180deg);
+  transform: perspective(1000px) rotateX(180deg);
   z-index: 1;
 }
 
@@ -899,34 +897,40 @@ body.theme-25 .music-btn.is-playing {
 @media (max-width: 520px) {
   .stage {
     min-height: 100dvh;
+    justify-content: center;
+    padding: 24px 16px 48px;
+  }
+
+  .stage:has(#step-envelope:not([hidden]) .envelope-wrapper.is-open) {
     justify-content: flex-start;
-    padding: 26px 16px 48px;
+    padding-top: 20px;
   }
 
   .hero {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     transition: transform 0.45s ease, margin-bottom 0.45s ease, opacity 0.45s ease;
   }
 
-  .stage:has(.envelope-wrapper.is-open) .hero {
-    margin-bottom: 10px;
-    transform: scale(0.86);
-    opacity: 0.75;
+  .stage:has(#step-envelope:not([hidden]) .envelope-wrapper.is-open) .hero {
+    margin-bottom: 8px;
+    transform: scale(0.84);
+    opacity: 0.7;
   }
 
   .envelope-wrapper {
-    height: 195px;
+    height: 190px;
   }
 
   .envelope-wrapper.is-open {
-    transform: translateY(195px);
+    transform: translateY(295px);
   }
 
   .envelope-wrapper.is-open .letter {
-    transform: translateY(-130px) translateZ(24px);
+    transform: translateY(-95px);
     height: auto;
-    min-height: 250px;
-    max-height: 52dvh;
+    min-height: 240px;
+    max-height: none;
+    z-index: 10;
   }
 
   .letter-border {
@@ -939,10 +943,10 @@ body.theme-25 .music-btn.is-playing {
   }
 
   .envelope-wrapper.is-open + .tap-hint {
-    transform: translateY(202px);
+    transform: translateY(302px);
   }
 
   .go-gift-btn {
-    margin-top: 214px;
+    margin-top: 314px;
   }
 }
